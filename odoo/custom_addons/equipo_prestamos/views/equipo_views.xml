@@ -23,13 +23,19 @@
             <form string="Equipo">
                 <sheet>
                     <group>
-                        <group>
-                            <field name="name"/>
-                            <field name="codigo"/>
-                        </group>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Nombre del equipo"/>
+                            </h1>
+                            <group>
+                                <field name="codigo"/>
+                            </group>
+                        </div>
                         <group>
                             <field name="categoria"/>
                             <field name="estado"/>
+                            <field name="marca_id"/>
                         </group>
                     </group>
                 </sheet>

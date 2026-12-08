@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="equipo_prestamos_autor_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.autor.view.list</field>
+        <field name="model">equipo.prestamos.autor</field>
+        <field name="arch" type="xml">
+            <list string="Autores">
+                <field name="name"/>
+                <field name="nacionalidad"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_autor_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.autor.view.form</field>
+        <field name="model">equipo.prestamos.autor</field>
+        <field name="arch" type="xml">
+            <form string="Autor">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="nacionalidad"/>
+                    </group>
+                    <notebook>
+                        <page string="Libros principales">
+                            <field name="libros_principales_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="isbn"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Libros como coautor">
+                            <field name="libros_coautor_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="isbn"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_autor" model="ir.actions.act_window">
+        <field name="name">Autores</field>
+        <field name="res_model">equipo.prestamos.autor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_autor"
+              name="Autores"
+              parent="menu_biblioteca_root"
+              action="action_equipo_prestamos_autor"
+              sequence="20"/>
+
+</odoo>

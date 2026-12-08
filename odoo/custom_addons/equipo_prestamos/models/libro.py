@@ -5,9 +5,21 @@ class Libro(models.Model):
     _description = 'Libro disponible para préstamo'
 
     name = fields.Char(string='Título', required=True, default='Nuevo Libro')
-    autor = fields.Char(string='Autor')
     isbn = fields.Char(string='ISBN')
-    
+
+    autor_principal_id = fields.Many2one(
+        'equipo.prestamos.autor',
+        string='Autor principal',
+        ondelete='set null',
+    )
+    coautores_ids = fields.Many2many(
+        'equipo.prestamos.autor',
+        relation='equipo_prestamos_libro_autor_rel',
+        column1='libro_id',
+        column2='autor_id',
+        string='Coautores',
+    )
+
     categoria = fields.Selection([
         ('ficcion', 'Ficción'),
         ('no_ficcion', 'No Ficción'),
@@ -15,7 +27,7 @@ class Libro(models.Model):
         ('historia', 'Historia'),
         ('otro', 'Otro'),
     ], string='Categoría')
-    
+
     estado = fields.Selection([
         ('disponible', 'Disponible'),
         ('prestado', 'Prestado'),

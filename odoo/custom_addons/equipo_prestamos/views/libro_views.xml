@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <list string="Libros">
                 <field name="name"/>
-                <field name="autor"/>
+                <field name="autor_principal_id"/>
                 <field name="isbn"/>
                 <field name="categoria"/>
                 <field name="estado"/>
@@ -28,7 +28,8 @@
                     </div>
                     <group>
                         <group>
-                            <field name="autor"/>
+                            <field name="autor_principal_id"/>
+                            <field name="coautores_ids" widget="many2many_tags"/>
                             <field name="isbn"/>
                         </group>
                         <group>
@@ -45,11 +46,20 @@
         <field name="name">Libros</field>
         <field name="res_model">equipo.prestamos.libro</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer libro para empezar a gestionar préstamos.
+            </p>
+        </field>
     </record>
+
+    <menuitem id="menu_biblioteca_root"
+              name="Biblioteca"
+              sequence="20"/>
 
     <menuitem id="menu_equipo_prestamos_libro"
               name="Libros"
-              parent="menu_equipo_prestamos_root"
+              parent="menu_biblioteca_root"
               action="action_equipo_prestamos_libro"
-              sequence="20"/>
+              sequence="10"/>
 </odoo>

@@ -29,6 +29,7 @@ Long description of module's purpose
         'views/libro_views.xml',
         'views/etiqueta_views.xml',
         'views/prestamo_views.xml',
+        'views/autor_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
