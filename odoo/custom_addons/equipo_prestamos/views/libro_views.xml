@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipo_prestamos_libro_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.libro.view.list</field>
+        <field name="model">equipo.prestamos.libro</field>
+        <field name="arch" type="xml">
+            <list string="Libros">
+                <field name="name"/>
+                <field name="autor_principal_id"/>
+                <field name="isbn"/>
+                <field name="categoria"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_libro_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.libro.view.form</field>
+        <field name="model">equipo.prestamos.libro</field>
+        <field name="arch" type="xml">
+            <form string="Libro">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Título del libro"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="autor_principal_id"/>
+                            <field name="coautores_ids" widget="many2many_tags"/>
+                            <field name="isbn"/>
+                        </group>
+                        <group>
+                            <field name="categoria"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_libro" model="ir.actions.act_window">
+        <field name="name">Libros</field>
+        <field name="res_model">equipo.prestamos.libro</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer libro para empezar a gestionar préstamos.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_biblioteca_root"
+              name="Biblioteca"
+              sequence="20"/>
+
+    <menuitem id="menu_equipo_prestamos_libro"
+              name="Libros"
+              parent="menu_biblioteca_root"
+              action="action_equipo_prestamos_libro"
+              sequence="10"/>
+</odoo>
