@@ -117,3 +117,32 @@ def dominio_equipos(categoria=None,solo_disponibles=False):
     if solo_disponibles:
         filtro.append(('estado','=','disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
+
+# Insertar nuevos registros en la base de datos
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name': 'Equipo de oficina', 'codigo': 'eq011', 'descripcion': 'Descripcion equipos de oficina',}, {'name': 'Mesas de Oficina', 'codigo': 'mesas', 'descripcion': 'Mesas para la UTE'}])
+
+Equipo=env['equipo.prestamos.equipo']
+Equipo.create([{'name': 'PC de escritorio', 'codigo': 'pc011', 'categoria': 'otro', 'marca_id': 1, 'estado': 'disponible'}, {'name': 'Fotocopiadora', 'codigo': 'copy01', 'categoria': 'otro', 'marca_id': 2, 'estado': 'disponible'}])
+
+Marca=env['equipo.prestamos.marcas']
+Marca.create([{'name': 'DELL', 'codigo': 'm001', 'descripcion': 'Marca dell'}, {'name': 'HP', 'codigo': 'm002', 'descripcion': 'Marca HP'}])
+
+# Resultado
+equipo.prestamos.etiqueta(1, 2)
+equipo.prestamos.equipo(3, 4)
+equipo.prestamos.marcas(1, 2)
+
+# Comprobación
+>>> etiquetas=Etiqueta.search([])
+>>> etiquetas
+equipo.prestamos.etiqueta(1, 2)
+
+# Commitear los cambios
+env.cr.commit()
+
+# Hacer rollback en caso de que de error
+self.env.cr.rollback()
+
+# Cambiar en base a condiciones
+Libro.search([('estado', '=', 'disponible')]).write({'categoria': 'historia'})
