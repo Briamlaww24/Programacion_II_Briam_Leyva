@@ -6,6 +6,7 @@ class Libro(models.Model):
 
     name = fields.Char(string='Título', required=True, default='Nuevo Libro')
     isbn = fields.Char(string='ISBN')
+    paginas = fields.Integer(string='Número de páginas', default=0)
 
     autor_principal_id = fields.Many2one(
         'equipo.prestamos.autor',
